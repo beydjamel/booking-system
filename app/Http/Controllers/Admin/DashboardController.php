@@ -32,7 +32,6 @@ class DashboardController extends Controller
         try {
             $booking->update($data);
         } catch (QueryException $e) {
-            // يحدث عند محاولة إعادة تأكيد موعد أصبح محجوزاً من زبون آخر
             return back()->with('error', 'This slot is already booked by another client.');
         }
 
