@@ -1,92 +1,32 @@
-<!DOCTYPE html>
-<html lang="en">
+@extends('layouts.admin')
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Admin Login · Bloom Studio</title>
-    <style>
-        body {
-            font-family: system-ui, sans-serif;
-            background: #f5f5f5;
-            color: #000;
-            display: grid;
-            place-items: center;
-            min-height: 100vh;
-            margin: 0
-        }
+@section('title', 'Sign in')
 
-        .card {
-            background: #fff;
-            border: 1px solid #e0e0e0;
-            border-radius: 16px;
-            padding: 32px;
-            width: 100%;
-            max-width: 360px
-        }
+@section('content')
+<div style="max-width:380px;margin:60px auto 0">
+  <div class="card" style="padding:32px">
+    <div style="text-align:center;margin-bottom:24px">
+      <div class="brand-mark" style="margin:0 auto 12px;width:44px;height:44px;border-radius:12px;font-size:18px;background:#000;color:#fff">B</div>
+      <h1 style="font-size:1.4rem">Admin sign in</h1>
+      <p class="sub">Bloom Studio booking management</p>
+    </div>
 
-        h1 {
-            font-size: 20px;
-            margin: 0 0 20px
-        }
+    @if ($errors->any())
+      <div class="flash error" style="margin-bottom:16px">{{ $errors->first() }}</div>
+    @endif
 
-        label {
-            display: block;
-            font-size: 14px;
-            font-weight: 600;
-            margin-bottom: 6px
-        }
-
-        input {
-            width: 100%;
-            box-sizing: border-box;
-            padding: 10px 12px;
-            border: 1px solid #ccc;
-            border-radius: 10px;
-            font: inherit;
-            margin-bottom: 14px
-        }
-
-        button {
-            width: 100%;
-            padding: 12px;
-            background: #000;
-            color: #fff;
-            border: none;
-            border-radius: 10px;
-            font: inherit;
-            font-weight: 600;
-            cursor: pointer
-        }
-
-        .error {
-            color: #000;
-            background: #eee;
-            padding: 10px;
-            border-radius: 8px;
-            margin-bottom: 14px;
-            font-size: 14px
-        }
-    </style>
-</head>
-
-<body>
-    <form class="card" method="POST" action="{{ route('admin.login.submit') }}">
-        @csrf
-        <h1>Bloom Studio · Admin</h1>
-
-        @if ($errors->any())
-            <div class="error">{{ $errors->first() }}</div>
-        @endif
-
-        <label for="email">Email</label>
-        <input id="email" type="email" name="email" value="{{ old('email') }}" required autofocus>
-
-        <label for="password">Password</label>
-        <input id="password" type="password" name="password" required>
-
-        <button type="submit">Sign in</button>
+    <form method="POST" action="{{ route('admin.login.submit') }}">
+      @csrf
+      <div style="margin-bottom:14px">
+        <label for="email" style="display:block;font-weight:600;font-size:.88rem;margin-bottom:6px">Email</label>
+        <input id="email" type="email" name="email" value="{{ old('email') }}" required autofocus style="width:100%">
+      </div>
+      <div style="margin-bottom:20px">
+        <label for="password" style="display:block;font-weight:600;font-size:.88rem;margin-bottom:6px">Password</label>
+        <input id="password" type="password" name="password" required style="width:100%">
+      </div>
+      <button class="btn" type="submit" style="width:100%;justify-content:center;padding:12px">Sign in</button>
     </form>
-</body>
-
-</html>
+  </div>
+</div>
+@endsection
